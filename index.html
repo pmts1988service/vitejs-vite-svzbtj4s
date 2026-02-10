@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMTS Service Ticket Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            @page { size: A5; margin: 0; }
+        }
+        .print-only { display: none; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen font-sans">
+
+    <nav class="bg-blue-900 text-white p-4 flex justify-between items-center shadow-md no-print">
+        <div class="flex items-center gap-4">
+            <div class="bg-white p-1 rounded"><span class="text-blue-900 font-bold text-xl px-2">PMTS</span></div>
+            <h1 class="text-lg font-semibold hidden md:block">Service Ticket System</h1>
+        </div>
+        <div class="flex gap-3">
+            <button onclick="setView('dashboard')" class="hover:bg-blue-800 px-3 py-1 rounded">Dashboard</button>
+            <button onclick="setView('outsourcing')" class="hover:bg-blue-800 px-3 py-1 rounded">Outsourcing Report</button>
+            <button onclick="checkAdmin()" class="bg-blue-700 hover:bg-blue-600 px-3 py-1 rounded border border-blue-400">Admin Master</button>
+        </div>
+    </nav>
+
+    <div class="p-6 max-w-7xl mx-auto no-print">
+        
+        <div id="actionHeader" class="flex flex-col md:flex-row justify-between gap-4 mb-6">
+            <input type="text" id="searchBar" onkeyup="renderTickets()" placeholder="Search Name, Ticket ID, or Phone..." class="p-3 rounded border w-full md:w-1/2 shadow-sm">
+            <button onclick="openModal()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-bold shadow-md">+ CREATE NEW TICKET</button>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-x-auto">
+            <table class="w-full text-left">
+                <thead class="bg-gray-200 text-gray-700 uppercase text-sm">
+                    <tr>
+                        <th class="p-4">Ticket ID</th>
+                        <th class="p-4">Customer Details</th>
+                        <th class="p-4">Dept</th>
+                        <th class="p-4">Status</th>
+                        <th class="p-4 text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="ticketTableBody" class="text-gray-600">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="ticketModal" class="hidden fixed inset-
